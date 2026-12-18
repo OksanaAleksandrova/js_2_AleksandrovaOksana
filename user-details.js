@@ -4,6 +4,9 @@ const userId = params.get('id');
 
 const userContainer = document.getElementById('user-container');
 
+
+//------------- information about the user -------------
+
 fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
     .then(response => response.json())
     .then(user => {
@@ -31,3 +34,37 @@ fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
         `;
     })
     .catch(error => console.log(error));
+
+
+//------------- receiving posts -------------
+
+const postsButton = document.getElementById('posts-button');
+const postsContainer = document.getElementById('posts-container');
+
+postsButton.addEventListener('click', () => {
+
+    fetch(`https://jsonplaceholder.typicode.com/users/${userId}/posts`)
+        .then(response => response.json())
+        .then(posts => {
+
+            postsContainer.innerHTML = '';
+
+            posts.forEach(post => {
+                const postBlock = document.createElement('div');
+
+                postBlock.classList.add('post-card');
+
+                postBlock.innerHTML = `
+                    <h3>${post.title}</h3>
+                    <a href="post-details.html?id=${post.id}">
+                        View post details
+                    </a>
+                `;
+
+                postsContainer.appendChild(postBlock);
+            });
+
+        })
+        .catch(error => console.log(error));
+
+});

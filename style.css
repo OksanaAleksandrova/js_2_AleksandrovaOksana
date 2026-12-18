@@ -5,6 +5,9 @@ body {
     background-color: #f4f4f4;
 }
 
+
+/*-------------- users --------------*/
+
 #users-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -27,4 +30,40 @@ body {
     color: white;
     text-decoration: none;
     border-radius: 3px;
+}
+
+
+/*-------------- posts --------------*/
+
+
+#posts-button {
+    display: block;
+    width: 90%;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #2878c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#posts-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.post-card {
+    background-color: white;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.post-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #2878c7;
 }
