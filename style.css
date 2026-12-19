@@ -67,3 +67,47 @@ body {
     margin-top: 10px;
     color: #2878c7;
 }
+
+
+
+/*-------------- comments --------------*/
+
+#post-container {
+    margin-bottom: 30px;
+}
+
+#comments-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.comment-card {
+    background-color: white;
+    padding: 15px;
+    margin: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.comment-card h3 {
+    color: #2878c7;
+}
+
+@media (max-width: 900px) {
+    #comments-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #posts-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #comments-container,
+    #posts-container,
+    #users-container {
+        grid-template-columns: 1fr;
+    }
+}
