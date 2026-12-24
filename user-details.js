@@ -36,7 +36,7 @@ getJson(`https://jsonplaceholder.typicode.com/users/${userId}`)
     })
     .catch(error => {
         console.error('Error:', error);
-        showError(usersContainer, 'Failed to load user');
+        showError(userContainer, 'Failed to load user');
     });
 
 
@@ -66,7 +66,7 @@ postsButton.addEventListener('click', () => {
         })
         .catch(error => {
             console.error('Error:', error);
-            showError(usersContainer, 'Failed to load posts');
+            showError(postsContainer, 'Failed to load posts');
         });
 
 });

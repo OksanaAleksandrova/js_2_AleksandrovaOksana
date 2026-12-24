@@ -21,7 +21,7 @@ getJson(`https://jsonplaceholder.typicode.com/posts/${postId}`)
     })
     .catch(error => {
         console.error('Error:', error);
-        showError(usersContainer, 'Failed to load post');
+        showError(postContainer, 'Failed to load post');
     });
 
 
@@ -50,5 +50,5 @@ getJson(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`)
     })
     .catch(error => {
         console.error('Error:', error);
-        showError(usersContainer, 'Failed to load comments');
+        showError(commentsContainer, 'Failed to load comments');
     });
