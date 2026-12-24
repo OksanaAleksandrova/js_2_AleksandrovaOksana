@@ -1,4 +1,3 @@
-
 const params = new URLSearchParams(window.location.search);
 const postId = params.get('id');
 
@@ -7,12 +6,11 @@ const commentsContainer = document.getElementById('comments-container');
 
 // ------------ information about the post ------------
 
-fetch(`https://jsonplaceholder.typicode.com/posts/${postId}`)
-    .then(response => response.json())
+getJson(`https://jsonplaceholder.typicode.com/posts/${postId}`)
     .then(post => {
 
         postContainer.innerHTML = `
-            <div class="post-card">
+            <div class="post-details-card">
                 <h2>Post ID: ${post.id}</h2>
                 <p><b>User ID:</b> ${post.userId}</p>
                 <p><b>Title:</b> ${post.title}</p>
@@ -21,19 +19,20 @@ fetch(`https://jsonplaceholder.typicode.com/posts/${postId}`)
         `;
 
     })
-    .catch(error => console.log(error));
+    .catch(error => {
+        console.log('Error:', error);
+        showError(usersContainer, 'Failed to load users');
+    });
 
 
 // ------------ receiving comments ------------
 
-fetch(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`)
-    .then(response => response.json())
+getJson(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`)
     .then(comments => {
 
         comments.forEach(comment => {
 
             const commentBlock = document.createElement('div');
-
             commentBlock.classList.add('comment-card');
 
             commentBlock.innerHTML = `
@@ -49,4 +48,7 @@ fetch(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`)
         });
 
     })
-    .catch(error => console.log(error));
+    .catch(error => {
+        console.log('Error:', error);
+        showError(usersContainer, 'Failed to load users');
+    });

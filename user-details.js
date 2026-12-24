@@ -1,14 +1,15 @@
-
 const params = new URLSearchParams(window.location.search);
 const userId = params.get('id');
 
 const userContainer = document.getElementById('user-container');
+const postsButton = document.getElementById('posts-button');
+const postsContainer = document.getElementById('posts-container');
 
 
 //------------- information about the user -------------
 
-fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-    .then(response => response.json())
+
+getJson(`https://jsonplaceholder.typicode.com/users/${userId}`)
     .then(user => {
         userContainer.innerHTML = `
             <div class="user-card">
@@ -33,25 +34,23 @@ fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
             </div>
         `;
     })
-    .catch(error => console.log(error));
+    .catch(error => {
+        console.log('Error:', error);
+        showError(usersContainer, 'Failed to load users');
+    });
 
 
 //------------- receiving posts -------------
 
-const postsButton = document.getElementById('posts-button');
-const postsContainer = document.getElementById('posts-container');
-
 postsButton.addEventListener('click', () => {
 
-    fetch(`https://jsonplaceholder.typicode.com/users/${userId}/posts`)
-        .then(response => response.json())
+    getJson(`https://jsonplaceholder.typicode.com/users/${userId}/posts`)
         .then(posts => {
-
+            // Clear the container so that posts aren't duplicated when clicked again
             postsContainer.innerHTML = '';
 
             posts.forEach(post => {
                 const postBlock = document.createElement('div');
-
                 postBlock.classList.add('post-card');
 
                 postBlock.innerHTML = `
@@ -65,6 +64,9 @@ postsButton.addEventListener('click', () => {
             });
 
         })
-        .catch(error => console.log(error));
+        .catch(error => {
+            console.log('Error:', error);
+            showError(usersContainer, 'Failed to load users');
+        });
 
 });

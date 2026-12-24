@@ -17,7 +17,6 @@ body {
 .user-card {
     background-color: white;
     padding: 20px;
-    margin: 10px 0;
     border: 1px solid #ddd;
     border-radius: 5px;
 }
@@ -68,6 +67,12 @@ body {
     color: #2878c7;
 }
 
+.post-details-card {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
 
 
 /*-------------- comments --------------*/

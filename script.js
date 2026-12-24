@@ -1,9 +1,8 @@
+const usersContainer = document.getElementById('users-container');
 
-fetch('https://jsonplaceholder.typicode.com/users')
-    .then(response => response.json())
+// Get the list of users and display each one in a separate block.
+getJson('https://jsonplaceholder.typicode.com/users')
     .then(users => {
-        const usersContainer = document.getElementById('users-container');
-
         users.forEach(user => {
             const userBlock = document.createElement('div');
 
@@ -23,4 +22,5 @@ fetch('https://jsonplaceholder.typicode.com/users')
 
     .catch(error => {
         console.log('Error:', error);
+        showError(usersContainer, 'Failed to load users');
     });
