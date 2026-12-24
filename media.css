@@ -1,0 +1,15 @@
+
+@media (max-width: 1100px) {
+    #comments-container,
+    #posts-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #comments-container,
+    #posts-container,
+    #users-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
