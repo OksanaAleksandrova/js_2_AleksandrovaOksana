@@ -21,6 +21,6 @@ getJson('https://jsonplaceholder.typicode.com/users')
     })
 
     .catch(error => {
-        console.log('Error:', error);
+        console.error('Error:', error);
         showError(usersContainer, 'Failed to load users');
     });
