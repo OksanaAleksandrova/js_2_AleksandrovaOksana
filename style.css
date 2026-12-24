@@ -37,6 +37,7 @@ body {
 
 #posts-button {
     display: block;
+    box-sizing: border-box;
     width: 90%;
     margin: 20px auto;
     padding: 15px;
